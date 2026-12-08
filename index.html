@@ -257,7 +257,7 @@ const allSecs=()=>sum(S.sessions)+(studying()?elapsed()/1000:0);
 const spf=h=>(h/30).toLocaleString('nl-BE',{minimumFractionDigits:1,maximumFractionDigits:2});
 function spLine(){
   const c=curSub(),live=studying()?elapsed()/3600000:0;
-  $('spl').textContent=(c?'Dit vak: '+spf(subSecs(c.id)/3600)+(c.sp?' van '+c.sp:'')+' SP. ':'')+'Totaal: '+spf(allSecs()/3600)+' SP (30 u studeren = 1 SP)'+(live&&c?'. Deze sessie: +'+spf(live)+' SP':'');
+  $('spl').textContent=c?'Dit vak: '+spf(subSecs(c.id)/3600)+(c.sp?' van '+c.sp:'')+' SP (30 u studeren = 1 SP)'+(live?'. Deze sessie: +'+spf(live)+' SP':''):'';
 }
 function ring(fr,main,label){
   const C=2*Math.PI*44;
